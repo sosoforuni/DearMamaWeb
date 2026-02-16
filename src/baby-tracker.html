@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Wellness Tracker - Dear Mama</title>
+  <link rel="stylesheet" href="./styles.css" />
+<style>
+  body.auth-loading #nav-signin,
+  body.auth-loading #nav-getstarted,
+  body.auth-loading #profileWrapper {
+    display: none !important;
+  }
+</style>
+
+</head>
+
+<!-- ✅ Start in loading state -->
+<body class="auth-loading">
+
+  <!-- NAV (same as index) -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-content">
+        <a class="logo" href="index.html" aria-label="Dear Mama Home">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="logo-text">Dear mama</span>
+        </a>
+
+        <ul class="nav-links" aria-label="Primary">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="baby-tracker.html" class="active">Baby Wellness</a></li>
+          <li><a href="mother-wellness.html">Mother Wellness</a></li>
+          <li><a href="ai-companion.html">AI Companion</a></li>
+        </ul>
+
+        <div class="nav-actions">
+
+  <!-- Sign in / Get started -->
+  <a id="nav-signin" class="nav-link-btn" href="signin.html">Sign In</a>
+  <a id="nav-getstarted" class="btn-primary" href="signup.html">Get Started</a>
+
+  <!-- 🌸 PROFILE DROPDOWN (shown only when logged in) -->
+  <div id="profileWrapper" class="profile-wrapper hidden">
+
+    <button id="profileBtn" class="profile-btn">
+      <div class="profile-avatar">M</div>
+      <span id="profileName" class="profile-name">Mama</span>
+
+      <svg id="arrowIcon" class="profile-arrow" fill="none" stroke="currentColor" stroke-width="2"
+           viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </button>
+
+    <div id="profileDropdown" class="profile-dropdown hidden">
+      <div class="profile-info">
+        Signed in as <br>
+        <strong id="profileEmail">mama@email.com</strong>
+      </div>
+
+      <button id="nav-logout" class="profile-logout">Sign Out</button>
+    </div>
+
+  </div>
+</div>
+
+
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="mobile-menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="baby-tracker.html" class="active">Baby Wellness</a>
+        <a href="mother-wellness.html">Mother Wellness</a>
+        <a href="ai-companion.html">AI Companion</a>
+        <div class="mobile-actions">
+          <a class="nav-link-btn" href="signin.html">Sign In</a>
+          <a class="btn-primary" href="#log-area">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header page-header--baby">
+    <div class="container">
+      <span class="page-tag">Baby Wellness</span>
+      <h1>Baby Wellness Tracker</h1>
+      <p>Log feedings and sleep sessions quickly — and see patterns over time.</p>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content-section">
+    <div class="container">
+
+      <!-- DASHBOARD OVERVIEW -->
+      <section class="dashboard-grid" aria-label="Daily summary">
+        <article class="dashboard-card">
+          <div class="card-icon card-icon--blue" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M2 12h20"></path>
+            </svg>
+          </div>
+          <h4>Today’s Feeds</h4>
+          <p class="metric metric--blue" id="metric-feeds">—</p>
+          <p class="hint" id="metric-last-feed">Last feed: —</p>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="card-icon card-icon--purple" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+          <h4>Sleep Today</h4>
+          <p class="metric metric--purple" id="metric-sleep">—</p>
+          <p class="hint" id="metric-last-sleep">Last sleep: —</p>
+        </article>
+      </section>
+
+      <!-- TABS -->
+      <section class="tabs" id="log-area" aria-label="Logging tabs">
+        <div class="tabs-switch">
+          <button class="switch-btn active" id="feeding-tab-btn">🍼 Feeding</button>
+          <button class="switch-btn" id="sleep-tab-btn">🌙 Sleep</button>
+        </div>
+
+        <!-- FEEDING TAB -->
+        <section id="feeding-tab" class="tab-content active" role="tabpanel" aria-labelledby="feeding-tab-btn">
+          <div class="two-column">
+
+            <!-- LEFT: FORM + TIP -->
+            <div>
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Log New Feeding</h3>
+                  <p class="panel-sub">Quick entries help you spot patterns and timing.</p>
+                </div>
+
+                <div class="input-group">
+                  <label>Feeding Type</label>
+                  <div class="pill-group" role="group" aria-label="Feeding type">
+                    <button class="pill active" type="button">Breastfeeding</button>
+                    <button class="pill" type="button">Bottle</button>
+                  </div>
+                </div>
+
+                <div class="input-group duration-row">
+                  <label for="feed-duration">Duration (minutes)</label>
+                  <input id="feed-duration" type="number" value="15" />
+                </div>
+
+                <div class="input-group" id="sideGroup">
+                  <label>Side</label>
+                  <div class="pill-group" role="group" aria-label="Side">
+                    <button class="pill active" type="button">Left</button>
+                    <button class="pill" type="button">Right</button>
+                  </div>
+                </div>
+
+                <button class="btn-primary full-width" type="button" id="save-feeding">Save Feeding</button>
+                <p class="form-note" id="feeding-note">Sign in to save and view history.</p>
+              </div>
+
+              <aside class="tip-card" aria-label="Tip">
+                <h4>💗 Feeding Tip</h4>
+                <p>Remember to burp your baby after each feeding. Short breaks can help.</p>
+              </aside>
+            </div>
+
+            <!-- RIGHT: RECENT FEEDINGS -->
+<div>
+  <div class="list-header">
+    <h3>Recent Feedings</h3>
+    <p class="muted">Most recent entries appear here.</p>
+  </div>
+
+  <div class="recent-header">
+    <button id="clearFeedingsBtn" type="button">Clear</button>
+  </div>
+
+  <div id="feeding-list"></div>
+
+  <!-- ✅ Breastfeeding Guide (move it here) -->
+<!-- 💗 Breastfeeding Guide -->
+<section class="bf-guide" aria-label="Breastfeeding Guide">
+  <div class="bf-guide__header">
+    <div>
+      <h2 class="bf-guide__title">Breastfeeding Guide</h2>
+      <p class="bf-guide__subtitle">Gentle help for comfort, latch, and feeding confidence.</p>
+    </div>
+    <span class="bf-guide__badge">New</span>
+  </div>
+
+  <!-- Smart tips -->
+  <div class="bf-tip" id="bfSmartTip">
+    <div class="bf-tip__icon">💡</div>
+    <div class="bf-tip__text">
+      Select <strong>Breastfeeding</strong> to see quick tips here.
+    </div>
+  </div>
+
+  <!-- Accordion -->
+  <div class="bf-accordion" id="bfAccordion">
+
+    <button class="bf-item" type="button">
+      <span class="bf-item__left">
+        <span class="bf-item__emoji">✅</span>
+        Proper latch technique
+      </span>
+      <span class="bf-item__chev">▾</span>
+    </button>
+    <div class="bf-panel" hidden>
+      <p><strong>A good latch</strong> helps your baby get enough milk and reduces nipple pain.</p>
+      <ul>
+        <li>Bring baby to the breast, not breast to baby</li>
+        <li>Wait for a wide-open mouth before latching</li>
+        <li>Chin touching breast, lips flanged outward</li>
+        <li>No sharp pain — only gentle tugging</li>
+      </ul>
+    </div>
+
+    <button class="bf-item" type="button">
+      <span class="bf-item__left">
+        <span class="bf-item__emoji">🍼</span>
+        Best feeding positions
+      </span>
+      <span class="bf-item__chev">▾</span>
+    </button>
+    <div class="bf-panel" hidden>
+      <ul>
+        <li><strong>Cradle hold</strong> – classic position</li>
+        <li><strong>Cross-cradle</strong> – best for learning latch</li>
+        <li><strong>Football hold</strong> – helpful after C-section</li>
+        <li><strong>Side-lying</strong> – great for night feeding</li>
+      </ul>
+    </div>
+
+    <button class="bf-item" type="button">
+      <span class="bf-item__left">
+        <span class="bf-item__emoji">⚖️</span>
+        Switching sides (Left / Right)
+      </span>
+      <span class="bf-item__chev">▾</span>
+    </button>
+    <div class="bf-panel" hidden>
+      <p>Alternating sides helps balance comfort and milk supply.</p>
+      <ul>
+        <li>Start next feeding on the opposite side</li>
+        <li>Switch when baby slows sucking</li>
+        <li>Relieves fullness and soreness</li>
+      </ul>
+    </div>
+
+    <button class="bf-item" type="button">
+      <span class="bf-item__left">
+        <span class="bf-item__emoji">⏰</span>
+        How often should baby feed?
+      </span>
+      <span class="bf-item__chev">▾</span>
+    </button>
+    <div class="bf-panel" hidden>
+      <ul>
+        <li>Newborns feed 8–12 times per day</li>
+        <li>Every 2–3 hours is normal</li>
+        <li>Cluster feeding is common</li>
+      </ul>
+    </div>
+
+    <button class="bf-item" type="button">
+      <span class="bf-item__left">
+        <span class="bf-item__emoji">😣</span>
+        Common problems & solutions
+      </span>
+      <span class="bf-item__chev">▾</span>
+    </button>
+    <div class="bf-panel" hidden>
+      <ul>
+        <li><strong>Sore nipples:</strong> improve latch, air-dry</li>
+        <li><strong>Engorgement:</strong> warm before, cool after</li>
+        <li><strong>Sleepy baby:</strong> skin-to-skin, switch sides</li>
+      </ul>
+    </div>
+
+  </div>
+
+   <div class="bf-footer">
+    <span class="bf-footer__hint">Need more help?</span>
+    <a class="bf-footer__link" href="ai-companion.html">Ask Lan (AI Companion) →</a>
+  </div>
+</section>
+
+</div> <!-- closes RIGHT column div -->
+
+</div> <!-- closes .two-column -->
+</section> <!-- closes #feeding-tab -->
+
+<!-- SLEEP TAB -->
+<section id="sleep-tab" class="tab-content" role="tabpanel" aria-labelledby="sleep-tab-btn" hidden>
+  <div class="two-column">
+
+
+            <!-- LEFT: FORM -->
+            <div>
+              <div class="panel">
+                <div class="panel-header">
+                  <h3>Log Sleep Session</h3>
+                  <p class="panel-sub">Track naps and night sleep to see total rest.</p>
+                </div>
+
+                <div class="input-group">
+                  <label>Sleep Type</label>
+                  <div class="pill-group" role="group" aria-label="Sleep type">
+                    <button class="pill active" type="button">Nap</button>
+                    <button class="pill" type="button">Night</button>
+                  </div>
+                </div>
+
+                <div class="input-group duration-row">
+                  <label for="sleep-duration">Duration (minutes)</label>
+                  <input id="sleep-duration" type="number" value="15" />
+                </div>
+
+                <div class="input-group">
+                  <label>Sleep Quality</label>
+                  <div class="pill-group" role="group" aria-label="Sleep quality">
+                    <button class="pill" type="button">Poor</button>
+                    <button class="pill active" type="button">Fair</button>
+                    <button class="pill" type="button">Good</button>
+                  </div>
+                </div>
+
+                <button class="btn-primary full-width" type="button" id="save-sleep">Save Sleep Log</button>
+                <p class="form-note" id="sleep-note">Sign in to save and view history.</p>
+              </div>
+            </div>
+
+<div>
+  <div class="list-header">
+    <h3>Sleep History</h3>
+    <p class="muted">Recent sleep sessions appear here.</p>
+  </div>
+
+  <div class="recent-header">
+    <button id="clearsleepBtn" type="button">Clear</button>
+  </div>
+
+  <!-- 💤 Sleep list FIRST -->
+  <div class="entry-list" id="sleep-list"></div>
+
+  <!-- 📊 Weekly Sleep Trend UNDER history -->
+  <div class="sleep-chart-card">
+    <h4>Weekly Sleep Trend</h4>
+    <p class="muted">Total sleep hours per day</p>
+    <div class="sleep-chart" id="sleepChart"></div>
+  </div>
+</div>
+
+
+
+              
+
+          </div>
+        </section>
+
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 Dear Mama. Made with love for mothers everywhere 💕</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NON-MODULE SCRIPT: UI only -->
+  <script>
+    // Mobile nav toggle
+    const toggle = document.querySelector(".nav-toggle");
+    const menu = document.querySelector(".mobile-menu");
+
+    toggle?.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      menu.hidden = expanded;
+    });
+
+    // Tabs
+    const feedingBtn = document.getElementById("feeding-tab-btn");
+    const sleepBtn = document.getElementById("sleep-tab-btn");
+    const feedingTab = document.getElementById("feeding-tab");
+    const sleepTab = document.getElementById("sleep-tab");
+
+    function showTab(which) {
+      const isFeeding = which === "feeding";
+      feedingBtn.classList.toggle("active", isFeeding);
+      sleepBtn.classList.toggle("active", !isFeeding);
+      feedingTab.classList.toggle("active", isFeeding);
+      sleepTab.classList.toggle("active", !isFeeding);
+      feedingTab.hidden = !isFeeding;
+      sleepTab.hidden = isFeeding;
+    }
+
+    feedingBtn?.addEventListener("click", () => showTab("feeding"));
+    sleepBtn?.addEventListener("click", () => showTab("sleep"));
+
+    // Pills
+    document.querySelectorAll(".pill-group").forEach(group => {
+      group.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        group.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    // Hide Side when "Bottle" is selected
+    const sideGroup = document.getElementById("sideGroup");
+    const feedingTypeGroup = document.querySelector('#feeding-tab .pill-group[aria-label="Feeding type"]');
+
+    function updateSideVisibility() {
+      if (!sideGroup || !feedingTypeGroup) return;
+      const activeType = feedingTypeGroup.querySelector(".pill.active")?.innerText?.trim() || "Breastfeeding";
+      const isBottle = activeType.toLowerCase() === "bottle";
+      sideGroup.style.display = isBottle ? "none" : "block";
+    }
+
+    updateSideVisibility();
+    feedingTypeGroup?.addEventListener("click", () => setTimeout(updateSideVisibility, 0));
+  </script>
+
+  <!-- MODULE SCRIPT: Firebase save + load + clear + navbar (with no flicker) -->
+  <script type="module">
+    import { auth } from "./firebase.js";
+    import { onAuthStateChanged, signOut }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    import {
+      saveFeeding,
+      saveSleep,
+      getRecentFeedings,
+      getRecentSleeps,
+      clearAllFeedings,
+      clearAllSleeps,
+      removeSleep,
+      removeFeeding
+    } from "./data.js";
+
+    const feedingList = document.getElementById("feeding-list");
+    const sleepList = document.getElementById("sleep-list");
+
+    const feedingNote = document.getElementById("feeding-note");
+    const sleepNote = document.getElementById("sleep-note");
+
+    const saveFeedingBtn = document.getElementById("save-feeding");
+    const saveSleepBtn = document.getElementById("save-sleep");
+
+    const metricFeeds = document.getElementById("metric-feeds");
+    const metricLastFeed = document.getElementById("metric-last-feed");
+    const metricSleep = document.getElementById("metric-sleep");
+    const metricLastSleep = document.getElementById("metric-last-sleep");
+
+    const clearFeedingsLink = document.getElementById("clearFeedingsBtn");
+    const clearSleepsLink = document.getElementById("clearsleepBtn");
+
+  // Navbar buttons
+const signInBtn = document.getElementById("nav-signin");
+const getStartedBtn = document.getElementById("nav-getstarted");
+
+// Profile dropdown elements
+const profileWrapper = document.getElementById("profileWrapper");
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+const logoutBtn = document.getElementById("nav-logout");
+
+const profileBtn = document.getElementById("profileBtn");
+const dropdown = document.getElementById("profileDropdown");
+const arrow = document.getElementById("arrowIcon");
+
+// ✅ Extra safety: hide until auth resolves
+if (signInBtn) signInBtn.style.display = "none";
+if (getStartedBtn) getStartedBtn.style.display = "none";
+if (profileWrapper) profileWrapper.classList.add("hidden");
+
+function showLoggedIn(user) {
+  if (signInBtn) signInBtn.style.display = "none";
+  if (getStartedBtn) getStartedBtn.style.display = "none";
+  if (profileWrapper) profileWrapper.classList.remove("hidden");
+
+  // Set name + email
+  const name = user.displayName || (user.email ? user.email.split("@")[0] : "Mama");
+  if (profileName) profileName.textContent = name;
+  if (profileEmail) profileEmail.textContent = user.email || "";
+
+  // Set avatar letter
+  const avatar = document.querySelector(".profile-avatar");
+  if (avatar && name) avatar.textContent = name.charAt(0).toUpperCase();
+}
+
+function showLoggedOut() {
+  if (signInBtn) signInBtn.style.display = "inline-block";
+  if (getStartedBtn) getStartedBtn.style.display = "inline-block";
+  if (profileWrapper) profileWrapper.classList.add("hidden");
+}
+// Dropdown toggle
+if (profileBtn) {
+  profileBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle("hidden");
+    arrow.classList.toggle("rotate");
+  });
+
+  document.addEventListener("click", () => {
+    dropdown.classList.add("hidden");
+    arrow.classList.remove("rotate");
+  });
+}
+
+    function getActivePillText(tabId, groupIndex) {
+      const groups = document.querySelectorAll(`#${tabId} .pill-group`);
+      return groups[groupIndex]?.querySelector(".pill.active")?.innerText?.trim() || "";
+    }
+
+    function fmtTime(ms) {
+      if (!ms) return "—";
+      return new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function renderFeedingItem(item) {
+      const type = item.type || "Feeding";
+      const side = item.side ? ` • ${item.side}` : "";
+      const duration = item.durationMinutes ? `${item.durationMinutes} minutes` : "";
+
+      return `
+        <article class="entry">
+          <div class="entry-left">
+            <div class="entry-badge badge-blue">🍼</div>
+            <div>
+              <p class="entry-title">${type}${side}</p>
+              <p class="entry-sub">${duration}</p>
+
+              <button type="button" class="remove-btn remove-feeding-btn" data-id="${item.id}">
+                Remove
+              </button>
+            </div>
+          </div>
+
+          <div class="entry-right">
+            <p class="entry-time">${fmtTime(item.createdAt)}</p>
+            <span class="entry-chip">Saved</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSleepItem(item) {
+      const sleepType = item.sleepType || "Sleep";
+      const duration = item.durationMinutes ? `${item.durationMinutes} minutes` : "";
+      const quality = item.quality ? ` • Quality: ${item.quality}` : "";
+
+      return `
+        <article class="entry">
+          <div class="entry-left">
+            <div class="entry-badge badge-purple">🌙</div>
+            <div>
+              <p class="entry-title">${sleepType}</p>
+              <p class="entry-sub">${duration}${quality}</p>
+
+              <button type="button" class="remove-btn remove-sleep-btn" data-id="${item.id}">
+                Remove
+              </button>
+            </div>
+          </div>
+
+          <div class="entry-right">
+            <p class="entry-time">${fmtTime(item.createdAt)}</p>
+            <span class="entry-chip">Saved</span>
+          </div>
+        </article>
+      `;
+    }
+function renderWeeklySleepChart(sleeps) {
+  const chart = document.getElementById("sleepChart");
+  if (!chart) return;
+
+  const days = [];
+  const today = new Date();
+
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    days.push({
+      label: d.toLocaleDateString([], { weekday: "short" }),
+      dateKey: d.toDateString(),
+      totalMinutes: 0
+    });
+  }
+
+  sleeps.forEach(item => {
+    if (!item.createdAt) return;
+    const key = new Date(item.createdAt).toDateString();
+    const day = days.find(x => x.dateKey === key);
+    if (day) day.totalMinutes += Number(item.durationMinutes || 0);
+  });
+
+  const maxMinutes = Math.max(...days.map(d => d.totalMinutes), 60);
+
+  chart.innerHTML = "";
+  days.forEach(day => {
+    const hours = (day.totalMinutes / 60).toFixed(1);
+    const heightPercent = (day.totalMinutes / maxMinutes) * 100;
+
+    const bar = document.createElement("div");
+    bar.className = "sleep-bar";
+    bar.style.height = `${heightPercent}%`;
+    bar.setAttribute("data-hours", `${hours}h`);
+
+    const label = document.createElement("span");
+    label.textContent = day.label;
+
+    bar.appendChild(label);
+    chart.appendChild(bar);
+  });
+}
+
+    async function refresh() {
+      const feedings = await getRecentFeedings(20);
+const sleeps = await getRecentSleeps(200); // ✅ more data for 7 days
+
+      if (feedingList) {
+        feedingList.innerHTML = feedings.map(renderFeedingItem).join("") || `<p class="muted">No feedings recorded yet 💕
+</p>`;
+      }
+
+      if (sleepList) {
+        sleepList.innerHTML = sleeps.map(renderSleepItem).join("") || `<p class="muted">No sleeping recorded yet 💕
+
+          </p>`;
+      }
+
+      if (metricFeeds) metricFeeds.textContent = feedings.length ? String(feedings.length) : "0";
+      if (metricLastFeed) metricLastFeed.textContent =
+        feedings.length ? `Last feed: ${fmtTime(feedings[0].createdAt)}` : "Last feed: —";
+
+      if (metricSleep) metricSleep.textContent =
+        sleeps.length ? `${Math.round((sleeps[0].durationMinutes || 0) / 60)}h` : "—";
+
+      if (metricLastSleep) metricLastSleep.textContent =
+        sleeps.length ? `Last sleep: ${fmtTime(sleeps[0].createdAt)}` : "Last sleep: —";
+        renderWeeklySleepChart(sleeps);   // 🔥 THIS IS THE MAGIC LINE
+
+    }
+
+    // Remove feeding
+    feedingList?.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".remove-feeding-btn");
+      if (!btn) return;
+
+      const id = btn.dataset.id;
+      if (!id) return;
+
+      const ok = confirm("Remove this feeding?");
+      if (!ok) return;
+
+      try {
+        await removeFeeding(id);
+        await refresh();
+      } catch (err) {
+        alert("Failed to remove feeding");
+        console.error(err);
+      }
+    });
+
+    // Remove sleep
+    sleepList?.addEventListener("click", async (e) => {
+      const btn = e.target.closest(".remove-sleep-btn");
+      if (!btn) return;
+
+      const id = btn.dataset.id;
+      if (!id) return;
+
+      const ok = confirm("Remove this sleep entry?");
+      if (!ok) return;
+
+      try {
+        await removeSleep(id);
+        await refresh();
+      } catch (err) {
+        alert("Failed to remove sleep entry");
+        console.error(err);
+      }
+    });
+
+    // ✅ Auth state: enable/disable saving + refresh UI + NAV + remove loading gate
+    onAuthStateChanged(auth, async (user) => {
+      const signedIn = !!user;
+
+      if (saveFeedingBtn) saveFeedingBtn.disabled = !signedIn;
+      if (saveSleepBtn) saveSleepBtn.disabled = !signedIn;
+
+      if (feedingNote) feedingNote.textContent = signedIn ? "Saved to your account ✅" : "Sign in to save and view history.";
+      if (sleepNote) sleepNote.textContent = signedIn ? "Saved to your account ✅" : "Sign in to save and view history.";
+
+      if (signedIn) showLoggedIn(user);
+else showLoggedOut();
+
+
+      // ✅ IMPORTANT: no flicker — only show buttons after auth is known
+      document.body.classList.remove("auth-loading");
+
+      if (!signedIn) {
+        if (feedingList) feedingList.innerHTML = `<p class="muted">Please sign in to see your feedings.</p>`;
+        if (sleepList) sleepList.innerHTML = `<p class="muted">Please sign in to see your sleep logs.</p>`;
+        if (metricFeeds) metricFeeds.textContent = "—";
+        if (metricLastFeed) metricLastFeed.textContent = "Last feed: —";
+        if (metricSleep) metricSleep.textContent = "—";
+        if (metricLastSleep) metricLastSleep.textContent = "Last sleep: —";
+        return;
+      }
+
+      await refresh();
+    });
+
+    // SAVE FEEDING
+    saveFeedingBtn?.addEventListener("click", async () => {
+      try {
+        const duration = Number(document.getElementById("feed-duration")?.value);
+        if (!duration || duration <= 0) return alert("Enter a valid duration");
+
+        const type = getActivePillText("feeding-tab", 0) || "Breastfeeding";
+        const side = type === "Bottle" ? null : (getActivePillText("feeding-tab", 1) || "Left");
+
+        await saveFeeding({
+          type,
+          durationMinutes: duration,
+          side,
+          amountMl: null,
+          note: ""
+        });
+
+        await refresh();
+      } catch (e) {
+        alert("Save failed: " + (e?.message || e));
+        console.error(e);
+      }
+    });
+
+    // SAVE SLEEP
+    saveSleepBtn?.addEventListener("click", async () => {
+      try {
+        const duration = Number(document.getElementById("sleep-duration")?.value);
+        if (!duration || duration <= 0) return alert("Enter a valid duration");
+
+        const sleepType = getActivePillText("sleep-tab", 0) || "Nap";
+        const quality = getActivePillText("sleep-tab", 1) || "Fair";
+
+        await saveSleep({ sleepType, durationMinutes: duration, quality });
+        await refresh();
+      } catch (e) {
+        alert("Save failed: " + (e?.message || e));
+        console.error(e);
+      }
+    });
+
+    // CLEAR FEEDINGS
+    clearFeedingsLink?.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return alert("Please sign in first.");
+
+      const ok = confirm("Delete ALL feedings forever? This cannot be undone.");
+      if (!ok) return;
+
+      try {
+        await clearAllFeedings();
+        await refresh();
+      } catch (err) {
+        alert("Failed to clear feedings.");
+        console.error(err);
+      }
+    });
+
+    // CLEAR SLEEPS
+    clearSleepsLink?.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return alert("Please sign in first.");
+
+      const ok = confirm("Delete ALL sleep logs forever? This cannot be undone.");
+      if (!ok) return;
+
+      try {
+        await clearAllSleeps();
+        await refresh();
+      } catch (err) {
+        alert("Failed to clear sleeps.");
+        console.error(err);
+      }
+    });
+
+    // LOGOUT (instant UI + redirect)
+    logoutBtn?.addEventListener("click", async (e) => {
+      e.preventDefault();
+      showLoggedOut();
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+    // Purpose: Handle Breastfeeding Guide accordion (open/close + chevron rotate).
+// Behavior: Only one panel open at a time. Click same item closes it.
+
+(() => {
+  const accordion = document.getElementById("bfAccordion");
+  if (!accordion) return;
+
+  const buttons = Array.from(accordion.querySelectorAll(".bf-item"));
+
+  // Purpose: Get the panel directly after a button.
+  function getPanel(btn) {
+    const panel = btn.nextElementSibling;
+    return panel && panel.classList.contains("bf-panel") ? panel : null;
+  }
+
+  // Purpose: Close one item (button + panel).
+  function closeItem(btn) {
+    const panel = getPanel(btn);
+    if (!panel) return;
+
+    btn.classList.remove("active");
+
+    // Animate to closed height then hide.
+    panel.style.maxHeight = panel.scrollHeight + "px";
+    requestAnimationFrame(() => {
+      panel.style.maxHeight = "0px";
+    });
+
+    panel.addEventListener(
+      "transitionend",
+      () => {
+        panel.hidden = true;
+      },
+      { once: true }
+    );
+  }
+
+  // Purpose: Open one item (button + panel).
+  function openItem(btn) {
+    const panel = getPanel(btn);
+    if (!panel) return;
+
+    btn.classList.add("active");
+
+    // Show panel first so we can measure it.
+    panel.hidden = false;
+
+    // Animate open to content height.
+    panel.style.maxHeight = "0px";
+    requestAnimationFrame(() => {
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    });
+  }
+
+  // Purpose: Close all open items.
+  function closeAll() {
+    buttons.forEach(b => {
+      if (b.classList.contains("active")) closeItem(b);
+    });
+  }
+
+  // Purpose: Initialize panels to collapsed state.
+  buttons.forEach(btn => {
+    const panel = getPanel(btn);
+    if (!panel) return;
+    panel.hidden = true;
+    panel.style.maxHeight = "0px";
+  });
+
+  // Purpose: Toggle behavior on click.
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const isOpen = btn.classList.contains("active");
+
+      closeAll();          // only-one-open behavior
+      if (!isOpen) openItem(btn); // reopen if it was closed
+    });
+  });
+})();
+
+  </script>
+
+</body>
+</html>
